@@ -8,10 +8,11 @@
 #ifndef CSP_AUTOCONFIG_H
 #define CSP_AUTOCONFIG_H
 
-/* Platform selection - None for bare AVR */
+/* Platform selection - Arduino/AVR bare metal */
 #define CSP_POSIX 0
 #define CSP_ZEPHYR 0
 #define CSP_FREERTOS 0
+#define CSP_ARDUINO 1
 
 /* Standard I/O - Limited on AVR */
 #define CSP_HAVE_STDIO 0

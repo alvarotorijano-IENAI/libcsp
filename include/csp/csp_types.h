@@ -185,7 +185,7 @@ typedef struct csp_conn_s csp_conn_t;
 /** Magic number for shutdown request, for service-code #CSP_REBOOT */
 #define CSP_REBOOT_SHUTDOWN_MAGIC	0xD1E5529A
 
-#ifdef __AVR__
+#if (CSP_ARDUINO)
 typedef uint32_t csp_memptr_t;
 typedef const uint32_t csp_const_memptr_t;
 #else

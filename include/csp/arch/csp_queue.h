@@ -32,7 +32,7 @@ typedef struct k_msgq csp_static_queue_t;
 typedef struct pthread_queue_s pthread_queue_t; // Opaque pointer
 typedef pthread_queue_t * csp_queue_handle_t;
 typedef void * csp_static_queue_t;
-#else
+#elif (CSP_ARDUINO)
 /* AVR/Arduino bare metal - use avr_queue_t structure */
 struct avr_queue_s {
     void * buffer;          /* Memory buffer for queue items */

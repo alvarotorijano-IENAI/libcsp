@@ -18,7 +18,7 @@
 #elif (CSP_ZEPHYR)
     #include <zephyr/kernel.h>
     typedef struct k_sem csp_bin_sem_t;
-#else
+#elif (CSP_ARDUINO)
     /* AVR/Arduino bare metal - simple binary semaphore structure */
     typedef struct {
         volatile uint8_t available;  /* 1 = available (unlocked), 0 = taken (locked) */
