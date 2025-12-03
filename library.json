@@ -1,0 +1,32 @@
+{
+  "name": "libcsp",
+  "version": "2.1",
+  "description": "Cubesat Space Protocol library for AVR",
+  "build": {
+    "srcFilter": [
+      "+<src/*.c>",
+      "+<src/interfaces/csp_if_lo.c>",
+      "+<src/interfaces/csp_if_kiss.c>",
+      "+<src/interfaces/csp_if_i2c.c>",
+      "+<src/interfaces/csp_if_can.c>",
+      "+<src/interfaces/csp_if_can_pbuf.c>",
+      "+<src/arch/avr/*.c>",
+      "-<src/arch/freertos>",
+      "-<src/arch/posix>",
+      "-<src/arch/zephyr>",
+      "-<src/drivers>",
+      "-<src/bindings>",
+      "-<src/crypto>",
+      "-<src/interfaces/csp_if_eth*.c>",
+      "-<src/interfaces/csp_if_tun.c>",
+      "-<src/interfaces/csp_if_udp.c>",
+      "-<src/interfaces/csp_if_zmqhub.c>",
+      "-<src/csp_yaml.c>",
+      "-<src/csp_promisc.c>",
+      "-<src/csp_hex_dump.c>",
+      "-<src/csp_rtable_cidr.c>",
+      "-<src/csp_rtable_stdio.c>"
+    ]
+  }
+}
+
