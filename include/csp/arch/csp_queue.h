@@ -28,10 +28,22 @@ typedef StaticQueue_t csp_static_queue_t;
 #include <zephyr/kernel.h>
 typedef struct k_msgq * csp_queue_handle_t;
 typedef struct k_msgq csp_static_queue_t;
-#else
+#elif (CSP_POSIX)
 typedef struct pthread_queue_s pthread_queue_t; // Opaque pointer
 typedef pthread_queue_t * csp_queue_handle_t;
 typedef void * csp_static_queue_t;
+#else
+/* AVR/Arduino bare metal - use avr_queue_t structure */
+struct avr_queue_s {
+    void * buffer;          /* Memory buffer for queue items */
+    int size;              /* Maximum number of items */
+    size_t item_size;      /* Size of each item */
+    volatile int items;    /* Current number of items */
+    volatile int in;       /* Insert index */
+    volatile int out;      /* Extract index */
+};
+typedef struct avr_queue_s * csp_queue_handle_t;
+typedef struct avr_queue_s csp_static_queue_t;
 #endif
 
 /**

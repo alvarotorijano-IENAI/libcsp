@@ -3,6 +3,7 @@
 #pragma once
 
 #include "csp/autoconfig.h"
+#include <stdint.h>
 
 #define CSP_SEMAPHORE_OK 	0
 #define CSP_SEMAPHORE_ERROR	-1
@@ -17,6 +18,11 @@
 #elif (CSP_ZEPHYR)
     #include <zephyr/kernel.h>
     typedef struct k_sem csp_bin_sem_t;
+#else
+    /* AVR/Arduino bare metal - simple binary semaphore structure */
+    typedef struct {
+        volatile uint8_t available;  /* 1 = available (unlocked), 0 = taken (locked) */
+    } csp_bin_sem_t;
 #endif
 
 /**
